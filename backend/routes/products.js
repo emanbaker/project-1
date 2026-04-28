@@ -3,7 +3,7 @@ const router = express.Router();
 const Product = require("../models/Product");
 
 
-// GET - جلب كل المنتجات
+
 router.get("/", async (req, res) => {
   try {
     const products = await Product.find().sort({ createdAt: -1 });
@@ -13,7 +13,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// POST - إضافة منتج جديد
+
 router.post("/", async (req, res) => {
   try {
     const product = new Product(req.body);
@@ -24,7 +24,7 @@ router.post("/", async (req, res) => {
   }
 });
 
-// DELETE - حذف منتج
+
 router.delete("/:id", async (req, res) => {
   try {
     await Product.findByIdAndDelete(req.params.id);

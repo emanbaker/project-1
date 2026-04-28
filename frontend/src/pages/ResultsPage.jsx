@@ -48,7 +48,6 @@ export default function ResultsPage() {
           backdropFilter: "blur(20px)",
         }}
       >
-        {/* Sidebar */}
         <aside
           style={{
             width: "220px",
@@ -106,9 +105,7 @@ export default function ResultsPage() {
           ))}
         </aside>
 
-        {/* Main */}
         <main style={{ flex: 1, padding: "26px 26px 40px" }}>
-          {/* Top Bar */}
           <div
             style={{
               display: "flex",
@@ -177,7 +174,6 @@ export default function ResultsPage() {
               alignItems: "stretch",
             }}
           >
-            {/* Image Card */}
             <div style={glassCard}>
               <h2 style={cardTitle}>الصورة المحسّنة</h2>
 
@@ -200,7 +196,6 @@ export default function ResultsPage() {
               </div>
             </div>
 
-            {/* Result Card */}
             <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               <div
                 style={{

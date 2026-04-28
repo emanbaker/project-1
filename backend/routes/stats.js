@@ -2,7 +2,6 @@ const express = require("express");
 const router = express.Router();
 const Product = require("../models/Product");
 
-// GET - جلب إحصائيات الداشبورد
 router.get("/", async (req, res) => {
   try {
     const totalProducts = await Product.countDocuments();
