@@ -1,20 +1,28 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import StatsCard from "../components/StatsCard";
 import CreditWidget from "../components/CreditWidget";
 
 export default function Dashboard() {
-  const [products] = useState([
-    { _id: "1", name: "ساعة يد عصرية - تصميم كلاسيكي", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100" },
-    { _id: "2", name: "ساعة الوفر صهواند كلاسيكي", image: "https://images.unsplash.com/photo-1526045431048-f857369baa09?w=100" },
-    { _id: "3", name: "حذاء رياضي عصري", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100" },
-    { _id: "4", name: "ساعة يد فاخرة", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=100" },
-    { _id: "5", name: "حذاء كلاسيكي", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=100" },
-    { _id: "6", name: "ساعة رياضية", image: "https://images.unsplash.com/photo-1526045431048-f857369baa09?w=100" },
-  ]);
+ const [products, setProducts] = useState([]);
 
-  const [stats] = useState({ totalProducts: 1240, savedHours: 850, engagement: "92%" });
+const [stats, setStats] = useState({
+  totalProducts: 0,
+  savedHours: 0,
+  engagement: "0%"
+});
 
+useEffect(() => {
+  fetch("http://localhost:5000/api/products")
+    .then((res) => res.json())
+    .then((data) => setProducts(data))
+    .catch((err) => console.error("Products error:", err));
+
+  fetch("http://localhost:5000/api/stats")
+    .then((res) => res.json())
+    .then((data) => setStats(data))
+    .catch((err) => console.error("Stats error:", err));
+}, []);
   return (
     <div style={{
       width: "100vw", minHeight: "100vh",
