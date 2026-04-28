@@ -4,158 +4,296 @@ import StatsCard from "../components/StatsCard";
 import CreditWidget from "../components/CreditWidget";
 
 export default function Dashboard() {
- const [products, setProducts] = useState([]);
+  const [products, setProducts] = useState([]);
+  const [stats, setStats] = useState({
+    totalProducts: 0,
+    savedHours: 0,
+    engagement: "0%",
+  });
 
-const [stats, setStats] = useState({
-  totalProducts: 0,
-  savedHours: 0,
-  engagement: "0%"
-});
+  useEffect(() => {
+    fetch("http://localhost:5000/api/products")
+      .then((res) => res.json())
+      .then((data) => setProducts(data))
+      .catch((err) => console.error("Products error:", err));
 
-useEffect(() => {
-  fetch("http://localhost:5000/api/products")
-    .then((res) => res.json())
-    .then((data) => setProducts(data))
-    .catch((err) => console.error("Products error:", err));
+    fetch("http://localhost:5000/api/stats")
+      .then((res) => res.json())
+      .then((data) => setStats(data))
+      .catch((err) => console.error("Stats error:", err));
+  }, []);
 
-  fetch("http://localhost:5000/api/stats")
-    .then((res) => res.json())
-    .then((data) => setStats(data))
-    .catch((err) => console.error("Stats error:", err));
-}, []);
   return (
-    <div style={{
-      width: "100vw", minHeight: "100vh",
-      background: "radial-gradient(ellipse at 30% 20%, #0d1f4a 0%, #070d1f 50%, #050a18 100%)",
-      display: "flex", alignItems: "flex-start", justifyContent: "center",
-      padding: "30px 20px"
-    }}>
-      <div style={{
-        width: "100%", maxWidth: "1200px",
-        background: "rgba(8, 14, 30, 0.95)",
-        border: "1px solid rgba(255,255,255,0.06)",
-        borderRadius: "20px",
+    <div
+      style={{
+        width: "100vw",
+        minHeight: "100vh",
+        background:
+          "radial-gradient(circle at 15% 20%, rgba(0,245,255,0.18), transparent 30%), radial-gradient(circle at 80% 80%, rgba(0,100,180,0.18), transparent 35%), linear-gradient(135deg, #03111f, #071c2d, #020914)",
         display: "flex",
-        flexDirection: "row",
-        overflow: "hidden",
-        minHeight: "85vh",
-        boxShadow: "0 0 60px rgba(0,100,200,0.1)"
-      }}>
+        justifyContent: "center",
+        alignItems: "flex-start",
+        padding: "35px 20px",
+        direction: "rtl",
+      }}
+    >
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "1180px",
+          minHeight: "86vh",
+          display: "flex",
+          borderRadius: "24px",
+          overflow: "hidden",
+          background: "rgba(5, 25, 42, 0.78)",
+          border: "1px solid rgba(130, 230, 255, 0.25)",
+          boxShadow:
+            "0 0 70px rgba(0,220,255,0.18), inset 0 0 35px rgba(255,255,255,0.04)",
+          backdropFilter: "blur(20px)",
+        }}
+      >
+        {/* Sidebar */}
+        <aside
+          style={{
+            width: "220px",
+            background:
+              "linear-gradient(180deg, rgba(7, 45, 68, 0.88), rgba(4, 23, 38, 0.94))",
+            borderLeft: "1px solid rgba(0,245,255,0.25)",
+            padding: "25px 16px",
+            flexShrink: 0,
+          }}
+        >
+          <h2
+            style={{
+              color: "#00f5ff",
+              fontSize: "21px",
+              margin: "0 0 34px",
+              textShadow: "0 0 18px rgba(0,245,255,0.7)",
+              textAlign: "center",
+            }}
+          >
+            SmartShop AI
+          </h2>
 
-        {/* المحتوى الرئيسي */}
-        <div style={{ flex: 1, padding: "20px 25px", overflow: "auto", direction: "rtl" }}>
+          {[
+            { name: "لوحة التحكم", icon: "▦", active: true },
+            { name: "منتجاتي", icon: "◈", active: false },
+            { name: "توليد المحتوى", icon: "✦", active: false },
+            { name: "تحسين الصور", icon: "▣", active: false },
+            { name: "الإعدادات", icon: "⚙", active: false },
+          ].map((item) => (
+            <div
+              key={item.name}
+              style={{
+                padding: "13px 14px",
+                marginBottom: "12px",
+                borderRadius: "8px",
+                color: item.active ? "#eaffff" : "#91a8ba",
+                background: item.active
+                  ? "rgba(0,245,255,0.13)"
+                  : "transparent",
+                borderRight: item.active
+                  ? "3px solid #00f5ff"
+                  : "3px solid transparent",
+                fontWeight: item.active ? "800" : "600",
+                fontSize: "15px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                boxShadow: item.active
+                  ? "0 0 18px rgba(0,245,255,0.12)"
+                  : "none",
+              }}
+            >
+              <span>{item.name}</span>
+              <span style={{ color: item.active ? "#00f5ff" : "#7d95aa" }}>
+                {item.icon}
+              </span>
+            </div>
+          ))}
+        </aside>
 
-          {/* Header */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", direction: "ltr" }}>
-            
-            {/* يسار - أيقونات */}
-            <div style={{ display: "flex", gap: "8px" }}>
-              <div style={{ position: "relative", width: "30px", height: "30px", borderRadius: "50%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "#aaa", cursor: "pointer", fontSize: "13px" }}>
-                🔔
-                <div style={{ position: "absolute", top: "-2px", right: "-2px", width: "8px", height: "8px", borderRadius: "50%", background: "#ff4444" }} />
-              </div>
-              <div style={{ width: "30px", height: "30px", borderRadius: "50%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "#aaa", cursor: "pointer", fontSize: "13px" }}>?</div>
+        {/* Main */}
+        <main style={{ flex: 1, padding: "26px 26px 40px" }}>
+          {/* Top Bar */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              direction: "ltr",
+              marginBottom: "22px",
+            }}
+          >
+            <div style={{ display: "flex", gap: "10px" }}>
+              <span style={circleIcon}>?</span>
+              <span style={circleIcon}>🔔</span>
             </div>
 
-            {/* وسط */}
-            <div style={{ color: "#00bcd4", fontWeight: "bold", fontSize: "16px" }}>SmartShop AI</div>
+            <h2
+              style={{
+                color: "#00f5ff",
+                margin: 0,
+                fontSize: "21px",
+                textShadow: "0 0 16px rgba(0,245,255,0.7)",
+              }}
+            >
+              SmartShop AI
+            </h2>
 
-            {/* يمين - المستخدم */}
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: "linear-gradient(135deg, #1a6b8a, #4a2080)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "bold", fontSize: "14px", border: "2px solid rgba(0,188,212,0.3)" }}>S</div>
-              <span style={{ color: "#ccc", fontSize: "13px" }}>SmartShop User</span>
+              <span style={{ color: "#fff", fontWeight: "700" }}>
+                SmartShop User
+              </span>
+              <div
+                style={{
+                  width: "40px",
+                  height: "40px",
+                  borderRadius: "50%",
+                  background: "linear-gradient(135deg,#00d9ff,#7c3aed)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "white",
+                  fontWeight: "bold",
+                  boxShadow: "0 0 20px rgba(0,245,255,0.5)",
+                }}
+              >
+                S
+              </div>
             </div>
-
           </div>
 
-          {/* Action Hub */}
-          <h1 style={{ color: "white", textAlign: "right", fontSize: "22px", marginBottom: "15px", fontWeight: "600" }}>Action Hub</h1>
+          <h1
+            style={{
+              color: "white",
+              margin: "0 0 16px",
+              textAlign: "right",
+              fontSize: "28px",
+              fontWeight: "800",
+            }}
+          >
+            Action Hub
+          </h1>
 
-          {/* Welcome */}
-          <div style={{
-            background: "linear-gradient(135deg, rgba(0,60,120,0.3), rgba(60,10,120,0.2))",
-            border: "1px solid rgba(255,255,255,0.05)",
-            borderRadius: "12px",
-            padding: "18px 22px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "15px"
-          }}>
-            <button style={{
-              background: "linear-gradient(135deg, #00bcd4, #6020c0)",
-              color: "white", border: "none", borderRadius: "8px",
-              padding: "9px 20px", cursor: "pointer", fontWeight: "bold", fontSize: "13px"
-            }}>توليد سريع</button>
-            <div style={{ textAlign: "right" }}>
-              <h3 style={{ color: "white", margin: "0 0 4px", fontSize: "17px" }}>أهلاً بك مجدداً!</h3>
-              <p style={{ color: "#556", fontSize: "12px", margin: 0 }}>جاهز لرفع مبيعاتك؟</p>
+          {/* Welcome Card */}
+          <div
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(12, 85, 112, 0.75), rgba(8, 45, 75, 0.55))",
+              border: "1px solid rgba(0,245,255,0.42)",
+              borderRadius: "14px",
+              padding: "26px",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              boxShadow: "0 0 30px rgba(0,245,255,0.18)",
+              marginBottom: "22px",
+            }}
+          >
+            <button
+              style={{
+                background: "linear-gradient(135deg,#00f5ff,#00c8ff)",
+                color: "#002033",
+                border: "none",
+                borderRadius: "10px",
+                padding: "13px 38px",
+                fontWeight: "900",
+                cursor: "pointer",
+                boxShadow: "0 0 28px rgba(0,245,255,0.7)",
+              }}
+            >
+              توليد سريع
+            </button>
+
+            <div>
+              <h2 style={{ color: "white", margin: 0, fontSize: "26px" }}>
+                أهلاً بك مجددًا!
+              </h2>
+              <p
+                style={{
+                  color: "#9cc7d8",
+                  margin: "6px 0 0",
+                  fontSize: "17px",
+                  fontWeight: "600",
+                }}
+              >
+                جاهز لرفع مبيعاتك؟
+              </p>
             </div>
           </div>
 
           {/* Stats */}
-          <div style={{ display: "flex", gap: "12px", marginBottom: "15px" }}>
-            <StatsCard title="المنتجات التي تم إنشاؤها" value={stats.totalProducts} extra="+15%" type="line" />
-            <StatsCard title="الوقت الموفر (ساعة)" value={stats.savedHours} type="circle" />
-            <StatsCard title="تفاعل الجمهور" value={stats.engagement} type="wave" />
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: "18px",
+              marginBottom: "18px",
+            }}
+          >
+            <StatsCard
+              title="المنتجات التي تم إنشاؤها"
+              value={stats.totalProducts}
+              extra="+15%"
+              type="line"
+            />
+            <StatsCard
+              title="الوقت الموفر (ساعة)"
+              value={stats.savedHours}
+              type="circle"
+            />
+            <StatsCard
+              title="تفاعل الجمهور"
+              value={stats.engagement}
+              type="wave"
+            />
           </div>
 
           <CreditWidget />
 
           {/* Products */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", margin: "15px 0 10px" }}>
-            <span style={{ color: "#2a3450", fontSize: "11px" }}>المعونتد</span>
-            <h2 style={{ color: "white", margin: 0, fontSize: "16px" }}>أحدث المنتجات</h2>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginTop: "28px",
+              marginBottom: "14px",
+            }}
+          >
+            <span style={{ color: "#7b91a6", fontSize: "13px" }}>المعروض</span>
+            <h2 style={{ color: "white", margin: 0, fontSize: "24px" }}>
+              أحدث المنتجات
+            </h2>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px", paddingBottom: "20px" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, 1fr)",
+              gap: "18px",
+            }}
+          >
             {products.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}
           </div>
-        </div>
-
-        {/* Sidebar - يمين */}
-        <div style={{
-          width: "190px",
-          background: "rgba(5, 10, 22, 0.8)",
-          borderLeft: "1px solid rgba(255,255,255,0.04)",
-          display: "flex",
-          flexDirection: "column",
-          flexShrink: 0,
-          direction: "rtl"
-        }}>
-          <div style={{ padding: "20px 15px 15px", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-            <div style={{ color: "#00bcd4", fontWeight: "bold", fontSize: "14px" }}>SmartShop AI</div>
-          </div>
-          <div style={{ padding: "10px 0" }}>
-            {[
-              { name: "لوحة التحكم", icon: "▦", active: true },
-              { name: "منتجاتي", icon: "◈", active: false },
-              { name: "توليد المحتوى", icon: "✦", active: false },
-              { name: "تحسين الصور", icon: "◻", active: false },
-              { name: "الإعدادات", icon: "⚙", active: false },
-            ].map((item, i) => (
-              <div key={i} style={{
-                padding: "11px 15px",
-                color: item.active ? "#ffffff" : "#3a4560",
-                backgroundColor: item.active ? "rgba(0,188,212,0.08)" : "transparent",
-                borderRight: item.active ? "2px solid #00bcd4" : "2px solid transparent",
-                fontSize: "12px",
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                cursor: "pointer",
-                marginBottom: "2px"
-              }}>
-                <span style={{ color: item.active ? "#00bcd4" : "#2a3450", fontSize: "14px" }}>{item.icon}</span>
-                {item.name}
-              </div>
-            ))}
-          </div>
-        </div>
-
+        </main>
       </div>
     </div>
   );
 }
+
+const circleIcon = {
+  width: "34px",
+  height: "34px",
+  borderRadius: "50%",
+  background: "rgba(255,255,255,0.06)",
+  border: "1px solid rgba(255,255,255,0.12)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  color: "#cdefff",
+  boxShadow: "0 0 14px rgba(0,245,255,0.18)",
+};

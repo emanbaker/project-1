@@ -5,31 +5,41 @@ export default function CreditWidget() {
 
   return (
     <div style={{
-      background: "linear-gradient(135deg, rgba(0,30,60,0.6), rgba(0,20,50,0.8))",
-      border: "1px solid rgba(0,188,212,0.1)",
-      borderRadius: "12px",
-      padding: "14px 22px",
+      background: "rgba(10, 30, 60, 0.6)",
+      backdropFilter: "blur(15px)",
+      border: "1px solid rgba(0,255,255,0.1)",
+      borderRadius: "18px",
+      padding: "16px 22px",
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
-      marginBottom: "5px"
+      boxShadow: "0 0 25px rgba(0,255,255,0.05)"
     }}>
+      
       <button style={{
-        background: "linear-gradient(135deg, #cc00cc, #7c3aed)",
-        color: "white",
+        background: "linear-gradient(135deg,#ff00cc,#7c3aed)",
         border: "none",
-        borderRadius: "8px",
-        padding: "8px 18px",
+        color: "white",
+        borderRadius: "12px",
+        padding: "10px 20px",
         cursor: "pointer",
         fontWeight: "bold",
-        fontSize: "13px",
-        boxShadow: "0 0 12px rgba(200,0,200,0.3)"
+        boxShadow: "0 0 20px rgba(255,0,200,0.4)"
       }}>
         شراء كريديت
       </button>
+
       <div style={{ textAlign: "right" }}>
-        <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "11px", margin: "0 0 3px" }}>الكريديت المتاح</p>
-        <h3 style={{ color: "#00bcd4", fontSize: "22px", margin: 0, fontWeight: "700" }}>{credits}</h3>
+        <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "12px" }}>
+          الكريديت المتاح
+        </p>
+        <h2 style={{
+          color: "#00ffff",
+          fontSize: "26px",
+          margin: 0
+        }}>
+          {credits}
+        </h2>
       </div>
     </div>
   );

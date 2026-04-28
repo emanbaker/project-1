@@ -6,10 +6,12 @@ export default function ResultsPage() {
 
   const result = {
     score: "95%",
-    description: "نسبة العربية ونحديث على حذاء الرياضي شليد، بالأبارية. ومن يحنسلحة والراحة الراحة والتصميم",
-    ad: '"إعلانات حذاء رياضي، معلد نجية مداية" "ابيب التواصل الاجتماعي متجاعك منابه"',
+    description:
+      "نسخة العربية وتحديث على حذاء الرياضي، شليد، بالأبارية. ومن يحنسلحة والراحة والتصميم",
+    ad: '"إعلانات حذاء رياضي، معلد نتيجة مدالية" "اليب التواصل الاجتماعي متاعك منابه"',
     hashtags: "#موضة #حذاء_رياضي #متجر_إلكتروني #متجر_إلكتروني",
-    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"
+    image:
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
   };
 
   const copyToClipboard = (text) => {
@@ -18,179 +20,370 @@ export default function ResultsPage() {
   };
 
   return (
-    <div style={{
-      width: "100vw", minHeight: "100vh",
-      background: "radial-gradient(ellipse at 30% 20%, #0d1f4a 0%, #070d1f 50%, #050a18 100%)",
-      display: "flex", alignItems: "flex-start", justifyContent: "center",
-      padding: "30px 20px"
-    }}>
-      <div style={{
-        width: "100%", maxWidth: "1200px",
-        background: "rgba(8, 14, 30, 0.95)",
-        border: "1px solid rgba(255,255,255,0.06)",
-        borderRadius: "20px",
+    <div
+      style={{
+        width: "100vw",
+        minHeight: "100vh",
+        background:
+          "radial-gradient(circle at 15% 20%, rgba(0,245,255,0.18), transparent 30%), radial-gradient(circle at 80% 80%, rgba(0,100,180,0.18), transparent 35%), linear-gradient(135deg, #03111f, #071c2d, #020914)",
         display: "flex",
-        flexDirection: "row",
-        overflow: "hidden",
-        minHeight: "85vh",
-        boxShadow: "0 0 60px rgba(0,100,200,0.1)"
-      }}>
+        justifyContent: "center",
+        alignItems: "flex-start",
+        padding: "35px 20px",
+        direction: "rtl",
+      }}
+    >
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "1180px",
+          minHeight: "86vh",
+          display: "flex",
+          borderRadius: "24px",
+          overflow: "hidden",
+          background: "rgba(5, 25, 42, 0.78)",
+          border: "1px solid rgba(130, 230, 255, 0.25)",
+          boxShadow:
+            "0 0 70px rgba(0,220,255,0.18), inset 0 0 35px rgba(255,255,255,0.04)",
+          backdropFilter: "blur(20px)",
+        }}
+      >
+        {/* Sidebar */}
+        <aside
+          style={{
+            width: "220px",
+            background:
+              "linear-gradient(180deg, rgba(7,45,68,0.88), rgba(4,23,38,0.94))",
+            borderLeft: "1px solid rgba(0,245,255,0.25)",
+            padding: "25px 16px",
+            flexShrink: 0,
+          }}
+        >
+          <h2
+            style={{
+              color: "#00f5ff",
+              fontSize: "21px",
+              margin: "0 0 34px",
+              textShadow: "0 0 18px rgba(0,245,255,0.7)",
+              textAlign: "center",
+            }}
+          >
+            SmartShop AI
+          </h2>
 
-        {/* المحتوى الرئيسي */}
-        <div style={{ flex: 1, padding: "20px 25px", overflow: "auto", direction: "rtl" }}>
-
-          {/* Header */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px", direction: "ltr" }}>
-            <div style={{ display: "flex", gap: "8px" }}>
-              <div style={{ position: "relative", width: "30px", height: "30px", borderRadius: "50%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "#aaa", cursor: "pointer", fontSize: "13px" }}>
-                🔔
-                <div style={{ position: "absolute", top: "-2px", right: "-2px", width: "8px", height: "8px", borderRadius: "50%", background: "#ff4444" }} />
-              </div>
-              <div style={{ width: "30px", height: "30px", borderRadius: "50%", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "#aaa", cursor: "pointer", fontSize: "13px" }}>?</div>
+          {[
+            { name: "لوحة التحكم", icon: "▦", active: false },
+            { name: "منتجاتي", icon: "◈", active: false },
+            { name: "توليد المحتوى", icon: "✦", active: true },
+            { name: "تحسين الصور", icon: "▣", active: false },
+            { name: "الإعدادات", icon: "⚙", active: false },
+          ].map((item) => (
+            <div
+              key={item.name}
+              style={{
+                padding: "13px 14px",
+                marginBottom: "12px",
+                borderRadius: "8px",
+                color: item.active ? "#eaffff" : "#91a8ba",
+                background: item.active
+                  ? "rgba(0,245,255,0.13)"
+                  : "transparent",
+                borderRight: item.active
+                  ? "3px solid #00f5ff"
+                  : "3px solid transparent",
+                fontWeight: item.active ? "800" : "600",
+                fontSize: "15px",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <span>{item.name}</span>
+              <span style={{ color: item.active ? "#00f5ff" : "#7d95aa" }}>
+                {item.icon}
+              </span>
             </div>
-            <div style={{ color: "#00bcd4", fontWeight: "bold", fontSize: "16px" }}>SmartShop AI</div>
+          ))}
+        </aside>
+
+        {/* Main */}
+        <main style={{ flex: 1, padding: "26px 26px 40px" }}>
+          {/* Top Bar */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              direction: "ltr",
+              marginBottom: "22px",
+            }}
+          >
+            <div style={{ display: "flex", gap: "10px" }}>
+              <span style={circleIcon}>?</span>
+              <span style={circleIcon}>🔔</span>
+            </div>
+
+            <h2
+              style={{
+                color: "#00f5ff",
+                margin: 0,
+                fontSize: "21px",
+                textShadow: "0 0 16px rgba(0,245,255,0.7)",
+              }}
+            >
+              SmartShop AI
+            </h2>
+
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: "linear-gradient(135deg, #1a6b8a, #4a2080)", display: "flex", alignItems: "center", justifyContent: "center", color: "white", fontWeight: "bold", fontSize: "14px", border: "2px solid rgba(0,188,212,0.3)" }}>S</div>
-              <span style={{ color: "#ccc", fontSize: "13px" }}>SmartShop User</span>
+              <span style={{ color: "#fff", fontWeight: "700" }}>
+                SmartShop User
+              </span>
+              <div
+                style={{
+                  width: "40px",
+                  height: "40px",
+                  borderRadius: "50%",
+                  background: "linear-gradient(135deg,#00d9ff,#7c3aed)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "white",
+                  fontWeight: "bold",
+                  boxShadow: "0 0 20px rgba(0,245,255,0.5)",
+                }}
+              >
+                S
+              </div>
             </div>
           </div>
 
-          <h1 style={{ color: "white", textAlign: "center", fontSize: "22px", marginBottom: "20px" }}>AI Result</h1>
+          <h1
+            style={{
+              color: "white",
+              textAlign: "center",
+              fontSize: "28px",
+              margin: "0 0 24px",
+              fontWeight: "800",
+            }}
+          >
+            AI Result
+          </h1>
 
-          <div style={{ display: "flex", gap: "20px", direction: "rtl" }}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: "24px",
+              alignItems: "stretch",
+            }}
+          >
+            {/* Image Card */}
+            <div style={glassCard}>
+              <h2 style={cardTitle}>الصورة المحسّنة</h2>
 
-            {/* يمين - النتائج */}
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: "12px" }}>
+              <img
+                src={result.image}
+                alt="product"
+                style={{
+                  width: "100%",
+                  height: "360px",
+                  objectFit: "cover",
+                  borderRadius: "14px",
+                  border: "1px solid rgba(0,245,255,0.35)",
+                  boxShadow: "0 0 26px rgba(0,245,255,0.25)",
+                }}
+              />
 
-              {/* Score */}
-              <div style={{
-                background: "rgba(5, 10, 22, 0.6)",
-                border: "1px solid rgba(255,255,255,0.05)",
-                borderRadius: "14px", padding: "15px 20px",
-                display: "flex", justifyContent: "space-between", alignItems: "center"
-              }}>
+              <div style={{ display: "flex", gap: "12px", marginTop: "18px" }}>
+                <button style={cyanButton}>تحميل الصورة</button>
+                <button style={pinkButton}>تعديل الصورة</button>
+              </div>
+            </div>
+
+            {/* Result Card */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+              <div
+                style={{
+                  ...glassCard,
+                  minHeight: "130px",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+              >
                 <div>
-                  <p style={{ color: "#888", fontSize: "11px", margin: "0 0 3px", textAlign: "right" }}>مقياس الجودة</p>
-                  <p style={{ color: "#00ff88", fontWeight: "bold", margin: 0, fontSize: "14px" }}>ممتاز</p>
+                  <h2 style={cardTitle}>المحتوى المنشأ</h2>
+                  <p style={{ color: "#9cc7d8", margin: "8px 0 0" }}>
+                    مقياس الجودة
+                  </p>
+                  <p
+                    style={{
+                      color: "#00ff99",
+                      margin: "4px 0 0",
+                      fontWeight: "800",
+                    }}
+                  >
+                    ممتاز
+                  </p>
                 </div>
-                <div style={{
-                  width: "80px", height: "80px", borderRadius: "50%",
-                  border: "4px solid #00bcd4",
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: "20px", fontWeight: "bold", color: "white",
-                  boxShadow: "0 0 20px rgba(0,188,212,0.4)",
-                  background: "rgba(0,188,212,0.05)"
-                }}>{result.score}</div>
-                <h3 style={{ color: "white", margin: 0, fontSize: "15px" }}>المحتوى المُنشأ</h3>
+
+                <div
+                  style={{
+                    width: "92px",
+                    height: "92px",
+                    borderRadius: "50%",
+                    border: "6px solid #00eaff",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "white",
+                    fontSize: "24px",
+                    fontWeight: "900",
+                    boxShadow: "0 0 25px rgba(0,245,255,0.65)",
+                  }}
+                >
+                  {result.score}
+                </div>
               </div>
 
-              {/* Sections */}
               {[
                 { title: "وصف المنتج", content: result.description },
                 { title: "إعلانات التواصل الاجتماعي", content: result.ad },
                 { title: "الوسوم المقترحة", content: result.hashtags },
-              ].map((section, i) => (
-                <div key={i} style={{
-                  background: "rgba(5, 10, 22, 0.6)",
-                  border: "1px solid rgba(255,255,255,0.05)",
-                  borderRadius: "14px", padding: "14px 18px"
-                }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                    <button onClick={() => copyToClipboard(section.content)} style={{
-                      backgroundColor: "rgba(0,188,212,0.1)",
-                      color: "#00bcd4", border: "1px solid rgba(0,188,212,0.2)",
-                      borderRadius: "6px", padding: "3px 10px",
-                      cursor: "pointer", fontSize: "11px", display: "flex", alignItems: "center", gap: "4px"
-                    }}>نسخ 📋</button>
-                    <h4 style={{ color: "#00bcd4", margin: 0, fontSize: "13px" }}>{section.title}</h4>
+              ].map((section) => (
+                <div key={section.title} style={glassCardSmall}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    <button
+                      onClick={() => copyToClipboard(section.content)}
+                      style={copyButton}
+                    >
+                      نسخ 📋
+                    </button>
+                    <h3 style={smallTitle}>{section.title}</h3>
                   </div>
-                  <p style={{ color: "#aaa", fontSize: "12px", textAlign: "right", lineHeight: "1.6", margin: 0 }}>
+
+                  <p
+                    style={{
+                      color: "#d7e8f0",
+                      fontSize: "14px",
+                      lineHeight: "1.8",
+                      margin: 0,
+                      textAlign: "right",
+                    }}
+                  >
                     {section.content}
                   </p>
                 </div>
               ))}
             </div>
-
-            {/* يسار - الصورة */}
-            <div style={{
-              flex: 1,
-              background: "rgba(5, 10, 22, 0.6)",
-              border: "1px solid rgba(255,255,255,0.05)",
-              borderRadius: "14px",
-              padding: "18px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "15px"
-            }}>
-              <h3 style={{ color: "white", textAlign: "right", fontSize: "15px", margin: 0 }}>الصورة المُحسَّنة</h3>
-              <img
-                src={result.image}
-                alt="product"
-                style={{ width: "100%", borderRadius: "10px", objectFit: "cover", border: "1px solid rgba(0,188,212,0.2)", flex: 1 }}
-              />
-              <div style={{ display: "flex", gap: "10px" }}>
-                <button style={{
-                  flex: 1, background: "linear-gradient(135deg, #00bcd4, #006080)",
-                  color: "white", border: "none", borderRadius: "8px",
-                  padding: "10px", cursor: "pointer", fontWeight: "bold", fontSize: "13px"
-                }}>تحميل الصورة</button>
-                <button style={{
-                  flex: 1, background: "linear-gradient(135deg, #cc00cc, #7c3aed)",
-                  color: "white", border: "none", borderRadius: "8px",
-                  padding: "10px", cursor: "pointer", fontWeight: "bold", fontSize: "13px"
-                }}>تعديل الصورة</button>
-              </div>
-            </div>
-
           </div>
 
-          {/* زر العودة */}
-          <button onClick={() => navigate("/")} style={{
-            marginTop: "15px",
-            background: "rgba(0,188,212,0.08)",
-            color: "#00bcd4", border: "1px solid rgba(0,188,212,0.2)",
-            borderRadius: "10px", padding: "10px 20px",
-            cursor: "pointer", fontWeight: "bold", fontSize: "13px",
-            width: "100%"
-          }}>← العودة للداشبورد</button>
-
-        </div>
-
-        {/* Sidebar */}
-        <div style={{
-          width: "190px",
-          background: "rgba(5, 10, 22, 0.8)",
-          borderLeft: "1px solid rgba(255,255,255,0.04)",
-          display: "flex", flexDirection: "column",
-          flexShrink: 0, direction: "rtl"
-        }}>
-          <div style={{ padding: "20px 15px 15px", borderBottom: "1px solid rgba(255,255,255,0.04)" }}>
-            <div style={{ color: "#00bcd4", fontWeight: "bold", fontSize: "14px" }}>SmartShop AI</div>
-          </div>
-          <div style={{ padding: "10px 0" }}>
-            {[
-              { name: "لوحة التحكم", icon: "▦", active: false },
-              { name: "منتجاتي", icon: "◈", active: false },
-              { name: "توليد المحتوى", icon: "✦", active: true },
-              { name: "تحسين الصور", icon: "◻", active: false },
-              { name: "الإعدادات", icon: "⚙", active: false },
-            ].map((item, i) => (
-              <div key={i} style={{
-                padding: "11px 15px",
-                color: item.active ? "#ffffff" : "#3a4560",
-                backgroundColor: item.active ? "rgba(0,188,212,0.08)" : "transparent",
-                borderRight: item.active ? "2px solid #00bcd4" : "2px solid transparent",
-                fontSize: "12px", display: "flex", alignItems: "center",
-                gap: "8px", cursor: "pointer", marginBottom: "2px"
-              }}>
-                <span style={{ color: item.active ? "#00bcd4" : "#2a3450", fontSize: "14px" }}>{item.icon}</span>
-                {item.name}
-              </div>
-            ))}
-          </div>
-        </div>
-
+          <button
+            onClick={() => navigate("/")}
+            style={{
+              width: "100%",
+              marginTop: "22px",
+              padding: "13px",
+              borderRadius: "12px",
+              background: "rgba(0,245,255,0.08)",
+              border: "1px solid rgba(0,245,255,0.32)",
+              color: "#00f5ff",
+              fontWeight: "800",
+              cursor: "pointer",
+            }}
+          >
+            ← العودة للداشبورد
+          </button>
+        </main>
       </div>
     </div>
   );
 }
+
+const circleIcon = {
+  width: "34px",
+  height: "34px",
+  borderRadius: "50%",
+  background: "rgba(255,255,255,0.06)",
+  border: "1px solid rgba(255,255,255,0.12)",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  color: "#cdefff",
+  boxShadow: "0 0 14px rgba(0,245,255,0.18)",
+};
+
+const glassCard = {
+  background:
+    "linear-gradient(135deg, rgba(10,40,62,0.72), rgba(5,18,32,0.78))",
+  border: "1px solid rgba(130,230,255,0.22)",
+  borderRadius: "18px",
+  padding: "20px",
+  boxShadow:
+    "0 0 28px rgba(0,245,255,0.10), inset 0 0 25px rgba(255,255,255,0.03)",
+};
+
+const glassCardSmall = {
+  background:
+    "linear-gradient(135deg, rgba(10,40,62,0.62), rgba(5,18,32,0.8))",
+  border: "1px solid rgba(130,230,255,0.16)",
+  borderRadius: "16px",
+  padding: "16px 18px",
+  boxShadow: "0 0 18px rgba(0,245,255,0.08)",
+};
+
+const cardTitle = {
+  color: "white",
+  margin: "0 0 16px",
+  fontSize: "22px",
+  fontWeight: "900",
+  textAlign: "right",
+};
+
+const smallTitle = {
+  color: "#00f5ff",
+  margin: 0,
+  fontSize: "16px",
+  fontWeight: "900",
+};
+
+const cyanButton = {
+  flex: 1,
+  background: "linear-gradient(135deg,#00f5ff,#00a8c8)",
+  border: "none",
+  color: "#002033",
+  borderRadius: "10px",
+  padding: "12px",
+  cursor: "pointer",
+  fontWeight: "900",
+  boxShadow: "0 0 22px rgba(0,245,255,0.45)",
+};
+
+const pinkButton = {
+  flex: 1,
+  background: "linear-gradient(135deg,#ff00cc,#7c3aed)",
+  border: "none",
+  color: "white",
+  borderRadius: "10px",
+  padding: "12px",
+  cursor: "pointer",
+  fontWeight: "900",
+  boxShadow: "0 0 22px rgba(255,0,200,0.45)",
+};
+
+const copyButton = {
+  background: "rgba(0,245,255,0.12)",
+  color: "#00f5ff",
+  border: "1px solid rgba(0,245,255,0.28)",
+  borderRadius: "8px",
+  padding: "6px 12px",
+  cursor: "pointer",
+  fontWeight: "700",
+};
