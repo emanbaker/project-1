@@ -1,18 +1,25 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 export default function ResultsPage() {
   const navigate = useNavigate();
 
-  const result = {
+  const [result, setResult] = useState({
     score: "95%",
     description:
-      "نسخة العربية وتحديث على حذاء الرياضي، شليد، بالأبارية. ومن يحنسلحة والراحة والتصميم",
-    ad: '"إعلانات حذاء رياضي، معلد نتيجة مدالية" "اليب التواصل الاجتماعي متاعك منابه"',
-    hashtags: "#موضة #حذاء_رياضي #متجر_إلكتروني #متجر_إلكتروني",
-    image:
-      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
-  };
+      "نسخة عربية احترافية لعرض الحذاء الرياضي بأسلوب تسويقي جذاب يبرز الراحة، الأداء العالي، والتصميم العصري، مما يجعله خيارًا مثاليًا لعشاق الرياضة والأناقة.",
+    ad:
+      "إعلانات حذاء رياضي، معدل تفاعل عالي، مناسب لجميع منصات التواصل الاجتماعي ويجذب العملاء بطريقة احترافية.",
+    hashtags: "#موضة #حذاء_رياضي #متجر_إلكتروني #تسويق #رياضة",
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
+  });
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/ai/result")
+      .then((res) => res.json())
+      .then((data) => setResult(data))
+      .catch(() => {});
+  }, []);
 
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text);
@@ -174,21 +181,10 @@ export default function ResultsPage() {
               alignItems: "stretch",
             }}
           >
-            <div style={glassCard}>
+            <div className="glass-card">
               <h2 style={cardTitle}>الصورة المحسّنة</h2>
 
-              <img
-                src={result.image}
-                alt="product"
-                style={{
-                  width: "100%",
-                  height: "360px",
-                  objectFit: "cover",
-                  borderRadius: "14px",
-                  border: "1px solid rgba(0,245,255,0.35)",
-                  boxShadow: "0 0 26px rgba(0,245,255,0.25)",
-                }}
-              />
+              <img src={result.image} alt="product" className="image-glow" />
 
               <div style={{ display: "flex", gap: "12px", marginTop: "18px" }}>
                 <button style={cyanButton}>تحميل الصورة</button>
@@ -198,8 +194,8 @@ export default function ResultsPage() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               <div
+                className="glass-card"
                 style={{
-                  ...glassCard,
                   minHeight: "130px",
                   display: "flex",
                   alignItems: "center",
@@ -246,7 +242,7 @@ export default function ResultsPage() {
                 { title: "إعلانات التواصل الاجتماعي", content: result.ad },
                 { title: "الوسوم المقترحة", content: result.hashtags },
               ].map((section) => (
-                <div key={section.title} style={glassCardSmall}>
+                <div key={section.title} className="glass-card">
                   <div
                     style={{
                       display: "flex",
@@ -257,24 +253,14 @@ export default function ResultsPage() {
                   >
                     <button
                       onClick={() => copyToClipboard(section.content)}
-                      style={copyButton}
+                      className="copy-btn"
                     >
                       نسخ 📋
                     </button>
-                    <h3 style={smallTitle}>{section.title}</h3>
+                    <h3 className="section-title">{section.title}</h3>
                   </div>
 
-                  <p
-                    style={{
-                      color: "#d7e8f0",
-                      fontSize: "14px",
-                      lineHeight: "1.8",
-                      margin: 0,
-                      textAlign: "right",
-                    }}
-                  >
-                    {section.content}
-                  </p>
+                  <p className="section-text">{section.content}</p>
                 </div>
               ))}
             </div>
@@ -315,38 +301,12 @@ const circleIcon = {
   boxShadow: "0 0 14px rgba(0,245,255,0.18)",
 };
 
-const glassCard = {
-  background:
-    "linear-gradient(135deg, rgba(10,40,62,0.72), rgba(5,18,32,0.78))",
-  border: "1px solid rgba(130,230,255,0.22)",
-  borderRadius: "18px",
-  padding: "20px",
-  boxShadow:
-    "0 0 28px rgba(0,245,255,0.10), inset 0 0 25px rgba(255,255,255,0.03)",
-};
-
-const glassCardSmall = {
-  background:
-    "linear-gradient(135deg, rgba(10,40,62,0.62), rgba(5,18,32,0.8))",
-  border: "1px solid rgba(130,230,255,0.16)",
-  borderRadius: "16px",
-  padding: "16px 18px",
-  boxShadow: "0 0 18px rgba(0,245,255,0.08)",
-};
-
 const cardTitle = {
   color: "white",
   margin: "0 0 16px",
   fontSize: "22px",
   fontWeight: "900",
   textAlign: "right",
-};
-
-const smallTitle = {
-  color: "#00f5ff",
-  margin: 0,
-  fontSize: "16px",
-  fontWeight: "900",
 };
 
 const cyanButton = {
@@ -371,14 +331,4 @@ const pinkButton = {
   cursor: "pointer",
   fontWeight: "900",
   boxShadow: "0 0 22px rgba(255,0,200,0.45)",
-};
-
-const copyButton = {
-  background: "rgba(0,245,255,0.12)",
-  color: "#00f5ff",
-  border: "1px solid rgba(0,245,255,0.28)",
-  borderRadius: "8px",
-  padding: "6px 12px",
-  cursor: "pointer",
-  fontWeight: "700",
 };
